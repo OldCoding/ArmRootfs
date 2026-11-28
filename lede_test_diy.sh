@@ -176,6 +176,8 @@ mv ./package/openwrt-qbee/* ./package/ && rm -rf ./package/openwrt-qbee
 #make && sudo make install
 #popd
 
+sed -i "s/null/0.12.12/g" package/openwrt-bandix/Makefile
+
 # 安装插件
 ./scripts/feeds update -i
 ./scripts/feeds install -a

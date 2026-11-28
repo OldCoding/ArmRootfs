@@ -179,6 +179,7 @@ mv ./package/openwrt-qbee/* ./package/ && rm -rf ./package/openwrt-qbee
 #popd
 
 sed -i "s/192.168.1.1/192.168.2.1/g" package/base-files/files/bin/config_generate
+sed -i "s/null/0.12.12/g" package/openwrt-bandix/Makefile
 
 # 安装插件
 ./scripts/feeds update -i
