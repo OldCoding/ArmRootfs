@@ -108,6 +108,8 @@ rm -rf package/openwrt-passwall-packages/simple-obfs
 rm -rf package/helloworld/mosdns
 
 sed -i "s/_HASH:=.*/_HASH:=skip/g" package/helloworld/simple-obfs/Makefile
+sed -i "s/+kmod-nft-fullcone//g" package/network/config/firewall4/Makefile
+sed -i "s/+iptables-mod-fullconenat//g" package/network/config/firewall/Makefile
 
 # aria2补丁
 curl --create-dirs -o feeds/packages/net/aria2/patches/010-increase-max-connections-and-reduce-split-size.patch https://raw.githubusercontent.com/OldCoding/aria2-patch/main/010-increase-max-connections-and-reduce-split-size.patch
