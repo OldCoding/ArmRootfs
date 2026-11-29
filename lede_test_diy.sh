@@ -118,6 +118,7 @@ git clone --depth 1 https://github.com/gSpotx2f/luci-app-temp-status package/luc
 git clone --depth 1 https://github.com/gSpotx2f/luci-app-cpu-status package/luci-app-cpu-status
 git clone --depth 1 https://github.com/gSpotx2f/luci-app-disks-info package/luci-app-disks-info
 git clone --depth 1 https://github.com/sbwml/luci-app-mosdns package/openwrt-mosdns
+git clone --depth 1 https://github.com/Arthur97172/luci-app-turboacc package/luci-app-turboacc
 svn_export "master" "luci-app-tailscale-community" "package/luci-app-tailscale-community" "https://github.com/Tokisaki-Galaxy/luci-app-tailscale-community"
 svn_export "master" "tools/libdeflate" "tools/libdeflate" "https://github.com/immortalwrt/immortalwrt"
 svn_export "master" "libs/libdeflate" "feeds/packages/libs/libdeflate" "https://github.com/immortalwrt/packages"

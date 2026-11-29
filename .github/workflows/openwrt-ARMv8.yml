@@ -367,6 +367,7 @@ jobs:
         CONFIG_PACKAGE_acpid=y
         CONFIG_PACKAGE_hostapd-common=y
         CONFIG_PACKAGE_kmod-sched-red=y
+        CONFIG_PACKAGE_kmod-tcp-bbr=y
         CONFIG_PACKAGE_smartmontools-drivedb=y
         CONFIG_PACKAGE_pigz=y
         CONFIG_PACKAGE_iw=y
