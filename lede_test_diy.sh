@@ -176,8 +176,6 @@ mv ./package/openwrt-qbee/* ./package/ && rm -rf ./package/openwrt-qbee
 #make && sudo make install
 #popd
 
-sed -i "s/gnu23/gnu2x/g" package/libs/gettext-full/Makefile
-
 # 安装插件
 ./scripts/feeds update -i
 ./scripts/feeds install -a
