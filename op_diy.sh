@@ -46,7 +46,8 @@ find ./ | grep Makefile | grep mosdns | xargs rm -f
 # Rust编译错误-download-ci-llvm
 sed -i 's/download-ci-llvm=true/download-ci-llvm=false/g' feeds/packages/lang/rust/Makefile
 # 删除冲突软件和依赖
-#rm -rf feeds/packages/lang/golang
+rm -rf package/network/config/firewall
+rm -rf package/network/config/firewall4
 rm -rf feeds/luci/applications/luci-app-dockerman
 rm -rf feeds/luci/applications/luci-app-nlbwmon
 rm -rf feeds/packages/utils/docker
@@ -107,6 +108,8 @@ svn_export "master" "libs/qt6base" "feeds/packages/libs/qt6base" "https://github
 svn_export "master" "libs/libtorrent-rasterbar" "feeds/packages/libs/libtorrent-rasterbar" "https://github.com/immortalwrt/packages"
 svn_export "master" "libs/libdouble-conversion" "feeds/packages/libs/libdouble-conversion" "https://github.com/immortalwrt/packages"
 svn_export "master" "utils/qt6tools" "feeds/packages/utils/qt6tools" "https://github.com/immortalwrt/packages"
+svn_export "master" "package/network/config/firewall" "package/network/config/firewall" "https://github.com/immortalwrt/immortalwrt"
+svn_export "master" "package/network/config/firewall4" "package/network/config/firewall4" "https://github.com/immortalwrt/immortalwrt"
 svn_export "master" "net/3proxy" "feeds/packages/net/3proxy" "https://github.com/immortalwrt/packages"
 svn_export "main" "luci-app-ddns-go" "package/luci-app-ddns-go" "https://github.com/OldCoding/luci-app-ddns-go"
 svn_export "main" "ddns-go" "package/ddns-go" "https://github.com/OldCoding/luci-app-ddns-go"
@@ -130,7 +133,7 @@ mv ./package/openwrt-qbee/* ./package/ && rm -rf ./package/openwrt-qbee
 
 # turboacc 补丁
 #curl -sSL https://raw.githubusercontent.com/mufeng05/turboacc/main/add_turboacc.sh -o add_turboacc.sh && bash add_turboacc.sh
-curl -sSL https://raw.githubusercontent.com/chenmozhijin/turboacc/luci/add_turboacc.sh -o add_turboacc.sh && bash add_turboacc.sh
+#curl -sSL https://raw.githubusercontent.com/chenmozhijin/turboacc/luci/add_turboacc.sh -o add_turboacc.sh && bash add_turboacc.sh
 
 sed -i "s/192.168.1.1/192.168.2.1/g" package/base-files/files/bin/config_generate
 
