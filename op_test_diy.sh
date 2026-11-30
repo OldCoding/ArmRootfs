@@ -69,7 +69,7 @@ git clone --depth 1 https://github.com/LazuliKao/luci-theme-fluent feeds/luci/th
 git clone --depth 1 https://github.com/jerrykuku/luci-app-argon-config package/luci-app-argon-config
 git clone --depth 1 https://github.com/Openwrt-Passwall/openwrt-passwall-packages package/openwrt-passwall-packages
 git clone --depth 1 https://github.com/fw876/helloworld package/helloworld
-git clone --depth 1 https://github.com/OldCoding/luci-app-adguardhome package/luci-app-adguardhome-tk
+git clone --depth 1 https://github.com/w9315273/luci-app-adguardhome package/luci-app-adguardhome-tk
 git clone --depth 1 https://github.com/sbwml/v2ray-geodata package/v2ray-geodata
 git clone --depth 1 https://github.com/whzhni1/luci-app-harbor-file-pro package/luci-app-harbor-file-pro
 git clone --depth 1 https://github.com/OldCoding/netspeedtest package/netspeedtest
