@@ -444,7 +444,7 @@ jobs:
         openwrt_path: openwrt/bin/targets/*/*/*.tar.gz
         openwrt_board: s905x3_s905d_wxy-oect
         openwrt_kernel: ${{ env.KERNEL_VER }}
-        openwrt_size: 200/1100
+        openwrt_size: 256/1100
         kernel_usage: stable
         kernel_repo: OldCoding/kernel
         builder_name: Wing
