@@ -98,7 +98,6 @@ git clone --depth 1 https://github.com/OldCoding/luci-app-kodexplorer package/lu
 git clone --depth 1 https://github.com/sbwml/luci-app-openlist2 package/openlist
 git clone --depth 1 https://github.com/jerrykuku/luci-app-argon-config package/luci-app-argon-config
 git clone --depth 1 https://github.com/Openwrt-Passwall/openwrt-passwall-packages package/openwrt-passwall-packages
-git clone --depth 1 https://github.com/tty228/luci-app-wechatpush package/luci-app-wechatpush
 git clone --depth 1 https://github.com/fw876/helloworld package/helloworld
 git clone --depth 1 https://github.com/w9315273/luci-app-adguardhome package/luci-app-adguardhome-tk
 git clone --depth 1 https://github.com/sbwml/v2ray-geodata package/v2ray-geodata
@@ -115,12 +114,13 @@ git clone --depth 1 https://github.com/sbwml/packages_utils_docker feeds/package
 git clone --depth 1 https://github.com/sbwml/packages_utils_dockerd feeds/packages/utils/dockerd
 git clone --depth 1 https://github.com/sbwml/packages_utils_containerd feeds/packages/utils/containerd
 git clone --depth 1 https://github.com/sbwml/packages_utils_runc feeds/packages/utils/runc
-git clone --depth 1 https://github.com/svenshi/luci-app-oxidns package/luci-app-oxidns
+git clone --depth 1 https://github.com/hahaher123/luci-app-oxidns package/luci-app-oxidns
 git clone --depth 1 https://github.com/gSpotx2f/luci-app-temp-status package/luci-app-temp-status
 git clone --depth 1 https://github.com/gSpotx2f/luci-app-cpu-status package/luci-app-cpu-status
 git clone --depth 1 https://github.com/gSpotx2f/luci-app-disks-info package/luci-app-disks-info
 git clone --depth 1 https://github.com/sbwml/luci-app-mosdns package/openwrt-mosdns
-git clone --depth 1 https://github.com/Arthur97172/luci-app-turboacc package/luci-app-turboacc
+#git clone --depth 1 https://github.com/Arthur97172/luci-app-turboacc package/luci-app-turboacc
+git clone --depth 1 https://github.com/YunHair/luci-app-wechatpush-pro package/luci-app-wechatpush-pro
 svn_export "master" "luci-app-tailscale-community" "package/luci-app-tailscale-community" "https://github.com/Tokisaki-Galaxy/luci-app-tailscale-community"
 svn_export "master" "tools/libdeflate" "tools/libdeflate" "https://github.com/immortalwrt/immortalwrt"
 svn_export "master" "libs/libdeflate" "feeds/packages/libs/libdeflate" "https://github.com/immortalwrt/packages"
@@ -158,6 +158,7 @@ svn_export "main" "easytier" "package/easytier" "https://github.com/EasyTier/luc
 svn_export "main" "luci-app-easytier" "package/luci-app-easytier" "https://github.com/EasyTier/luci-app-easytier"
 svn_export "main" "luci-app-ddns-go" "package/luci-app-ddns-go" "https://github.com/OldCoding/luci-app-ddns-go"
 svn_export "main" "ddns-go" "package/ddns-go" "https://github.com/OldCoding/luci-app-ddns-go"
+svn_export "main" "lede/luci-app-turboacc" "package/luci-app-turboacc" "https://github.com/mufeng05/turboacc"
 
 rm -rf package/openwrt-passwall-packages/simple-obfs
 rm -rf package/helloworld/mosdns

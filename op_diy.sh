@@ -83,12 +83,13 @@ git clone --depth 1 https://github.com/sbwml/packages_utils_docker feeds/package
 git clone --depth 1 https://github.com/sbwml/packages_utils_dockerd feeds/packages/utils/dockerd
 git clone --depth 1 https://github.com/sbwml/packages_utils_containerd feeds/packages/utils/containerd
 git clone --depth 1 https://github.com/sbwml/packages_utils_runc feeds/packages/utils/runc
-git clone --depth 1 https://github.com/svenshi/luci-app-oxidns package/luci-app-oxidns
+git clone --depth 1 https://github.com/hahaher123/luci-app-oxidns package/luci-app-oxidns
 git clone --depth 1 https://github.com/gSpotx2f/luci-app-temp-status package/luci-app-temp-status
 git clone --depth 1 https://github.com/gSpotx2f/luci-app-cpu-status package/luci-app-cpu-status
 git clone --depth 1 https://github.com/gSpotx2f/luci-app-disks-info package/luci-app-disks-info
 git clone --depth 1 https://github.com/sbwml/luci-app-mosdns package/openwrt-mosdns
-git clone --depth 1 https://github.com/Arthur97172/luci-app-turboacc package/luci-app-turboacc
+#git clone --depth 1 https://github.com/Arthur97172/luci-app-turboacc package/luci-app-turboacc
+git clone --depth 1 https://github.com/YunHair/luci-app-wechatpush-pro package/luci-app-wechatpush-pro
 svn_export "master" "luci-app-tailscale-community" "package/luci-app-tailscale-community" "https://github.com/Tokisaki-Galaxy/luci-app-tailscale-community"
 svn_export "main" "luci-app-passwall" "package/luci-app-passwall" "https://github.com/Openwrt-Passwall/openwrt-passwall"
 svn_export "main" "luci-app-passwall2" "package/luci-app-passwall2" "https://github.com/Openwrt-Passwall/openwrt-passwall2"
@@ -97,7 +98,6 @@ svn_export "master" "package/libs/libnftnl" "package/libs/libnftnl" "https://git
 svn_export "master" "package/network/utils/fullconenat-nft" "package/network/utils/fullconenat-nft" "https://github.com/immortalwrt/immortalwrt"
 svn_export "master" "package/libs/fullconenat" "package/libs/fullconenat" "https://github.com/immortalwrt/immortalwrt"
 svn_export "master" "package/libs/nftables" "package/libs/nftables" "https://github.com/immortalwrt/immortalwrt"
-svn_export "master" "applications/luci-app-wechatpush" "feeds/luci/applications/luci-app-wechatpush" "https://github.com/immortalwrt/luci"
 svn_export "master" "applications/luci-app-ramfree" "feeds/luci/applications/luci-app-ramfree" "https://github.com/immortalwrt/luci"
 svn_export "master" "applications/luci-app-zerotier" "feeds/luci/applications/luci-app-zerotier" "https://github.com/immortalwrt/luci"
 svn_export "master" "applications/luci-app-diskman" "feeds/luci/applications/luci-app-diskman" "https://github.com/immortalwrt/luci"
@@ -132,7 +132,7 @@ mv ./package/openlist/* ./package/ && rm -rf ./package/openlist
 mv ./package/openwrt-qbee/* ./package/ && rm -rf ./package/openwrt-qbee
 
 # turboacc 补丁
-#curl -sSL https://raw.githubusercontent.com/mufeng05/turboacc/main/add_turboacc.sh -o add_turboacc.sh && bash add_turboacc.sh
+curl -sSL https://raw.githubusercontent.com/mufeng05/turboacc/main/add_turboacc.sh -o add_turboacc.sh && bash add_turboacc.sh
 #curl -sSL https://raw.githubusercontent.com/chenmozhijin/turboacc/luci/add_turboacc.sh -o add_turboacc.sh && bash add_turboacc.sh
 
 sed -i "s/192.168.1.1/192.168.2.1/g" package/base-files/files/bin/config_generate

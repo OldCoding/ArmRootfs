@@ -82,12 +82,13 @@ git clone --depth 1 https://github.com/sbwml/packages_utils_docker feeds/package
 git clone --depth 1 https://github.com/sbwml/packages_utils_dockerd feeds/packages/utils/dockerd
 git clone --depth 1 https://github.com/sbwml/packages_utils_containerd feeds/packages/utils/containerd
 git clone --depth 1 https://github.com/sbwml/packages_utils_runc feeds/packages/utils/runc
-git clone --depth 1 https://github.com/svenshi/luci-app-oxidns package/luci-app-oxidns
+git clone --depth 1 https://github.com/hahaher123/luci-app-oxidns package/luci-app-oxidns
 git clone --depth 1 https://github.com/gSpotx2f/luci-app-temp-status package/luci-app-temp-status
 git clone --depth 1 https://github.com/gSpotx2f/luci-app-cpu-status package/luci-app-cpu-status
 git clone --depth 1 https://github.com/gSpotx2f/luci-app-disks-info package/luci-app-disks-info
 git clone --depth 1 https://github.com/sbwml/luci-app-mosdns package/openwrt-mosdns
-git clone --depth 1 https://github.com/Arthur97172/luci-app-turboacc package/luci-app-turboacc
+#git clone --depth 1 https://github.com/Arthur97172/luci-app-turboacc package/luci-app-turboacc
+git clone --depth 1 https://github.com/YunHair/luci-app-wechatpush-pro package/luci-app-wechatpush-pro
 svn_export "master" "luci-app-tailscale-community" "package/luci-app-tailscale-community" "https://github.com/Tokisaki-Galaxy/luci-app-tailscale-community"
 svn_export "master" "applications/luci-app-cloudflared" "feeds/luci/applications/luci-app-cloudflared" "https://github.com/openwrt/luci"
 svn_export "main" "luci-app-bandix" "package/luci-app-bandix" "https://github.com/timsaya/luci-app-bandix"
@@ -119,7 +120,7 @@ mv ./package/openlist/* ./package/ && rm -rf ./package/openlist
 mv ./package/openwrt-qbee/* ./package/ && rm -rf ./package/openwrt-qbee
 
 # turboacc 补丁
-#curl -sSL https://raw.githubusercontent.com/mufeng05/turboacc/main/add_turboacc.sh -o add_turboacc.sh && bash add_turboacc.sh
+curl -sSL https://raw.githubusercontent.com/mufeng05/turboacc/main/add_turboacc.sh -o add_turboacc.sh && bash add_turboacc.sh
 #curl -sSL https://raw.githubusercontent.com/chenmozhijin/turboacc/luci/add_turboacc.sh -o add_turboacc.sh && bash add_turboacc.sh
 
 # 安装插件

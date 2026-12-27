@@ -318,7 +318,7 @@ jobs:
         CONFIG_PACKAGE_luci-app-vsftpd=y
         CONFIG_PACKAGE_luci-app-watchcat=y
         CONFIG_PACKAGE_luci-app-webadmin=y
-        CONFIG_PACKAGE_luci-app-wechatpush=y
+        CONFIG_PACKAGE_luci-app-wechatpush-pro=y
         CONFIG_PACKAGE_luci-app-zerotier=y
         CONFIG_PACKAGE_smartdns-ui=y
         EOF
