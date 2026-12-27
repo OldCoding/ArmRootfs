@@ -44,6 +44,8 @@ svn_export() {
 # 依赖和冲突
 rm -rf package/network/config/firewall
 rm -rf package/network/config/firewall4
+rm -rf package/network/utils/fullconenat-nft
+rm -rf package/network/utils/fullconenat
 rm -rf feeds/luci/applications/luci-app-cloudflared
 rm -rf feeds/luci/applications/luci-app-dockerman
 rm -rf feeds/luci/applications/luci-app-ddns-go
