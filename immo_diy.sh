@@ -42,6 +42,8 @@ svn_export() {
 
 
 # 依赖和冲突
+rm -rf package/network/config/firewall
+rm -rf package/network/config/firewall4
 rm -rf feeds/luci/applications/luci-app-cloudflared
 rm -rf feeds/luci/applications/luci-app-dockerman
 rm -rf feeds/luci/applications/luci-app-ddns-go
@@ -103,6 +105,8 @@ svn_export "main" "easytier" "package/easytier" "https://github.com/EasyTier/luc
 svn_export "main" "luci-app-easytier" "package/luci-app-easytier" "https://github.com/EasyTier/luci-app-easytier"
 svn_export "main" "luci-app-ddns-go" "package/luci-app-ddns-go" "https://github.com/OldCoding/luci-app-ddns-go"
 svn_export "main" "ddns-go" "package/ddns-go" "https://github.com/OldCoding/luci-app-ddns-go"
+svn_export "master" "package/network/config/firewall" "package/network/config/firewall" "https://github.com/openwrt/openwrt"
+svn_export "master" "package/network/config/firewall4" "package/network/config/firewall4" "https://github.com/openwrt/openwrt"
 
 rm -rf package/openwrt-passwall-packages/simple-obfs
 rm -rf package/helloworld/mosdns
