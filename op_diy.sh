@@ -46,6 +46,8 @@ find ./ | grep Makefile | grep mosdns | xargs rm -f
 # Rust编译错误-download-ci-llvm
 sed -i 's/download-ci-llvm=true/download-ci-llvm=false/g' feeds/packages/lang/rust/Makefile
 # 删除冲突软件和依赖
+rm -rf package/network/config/firewall
+rm -rf package/network/config/firewall4
 rm -rf feeds/luci/applications/luci-app-dockerman
 rm -rf feeds/luci/applications/luci-app-nlbwmon
 rm -rf feeds/packages/utils/docker
@@ -94,7 +96,9 @@ svn_export "main" "luci-app-passwall2" "package/luci-app-passwall2" "https://git
 svn_export "dev" "luci-app-openclash" "package/luci-app-openclash" "https://github.com/vernesong/OpenClash"
 svn_export "master" "package/libs/libnftnl" "package/libs/libnftnl" "https://github.com/immortalwrt/immortalwrt"
 svn_export "master" "package/network/utils/fullconenat-nft" "package/network/utils/fullconenat-nft" "https://github.com/immortalwrt/immortalwrt"
-svn_export "master" "package/libs/fullconenat" "package/libs/fullconenat" "https://github.com/immortalwrt/immortalwrt"
+svn_export "master" "package/network/utils/fullconenat" "package/network/utils/fullconenat" "https://github.com/immortalwrt/immortalwrt"
+svn_export "master" "package/network/config/firewall" "package/network/config/firewall" "https://github.com/openwrt/openwrt"
+svn_export "master" "package/network/config/firewall4" "package/network/config/firewall4" "https://github.com/openwrt/openwrt"
 svn_export "master" "package/libs/nftables" "package/libs/nftables" "https://github.com/immortalwrt/immortalwrt"
 svn_export "master" "applications/luci-app-ramfree" "feeds/luci/applications/luci-app-ramfree" "https://github.com/immortalwrt/luci"
 svn_export "master" "applications/luci-app-zerotier" "feeds/luci/applications/luci-app-zerotier" "https://github.com/immortalwrt/luci"
@@ -112,6 +116,7 @@ svn_export "main" "ddns-go" "package/ddns-go" "https://github.com/OldCoding/luci
 svn_export "master" "package/emortal" "package/emortal" "https://github.com/immortalwrt/immortalwrt"
 svn_export "main" "easytier" "package/easytier" "https://github.com/EasyTier/luci-app-easytier"
 svn_export "main" "luci-app-easytier" "package/luci-app-easytier" "https://github.com/EasyTier/luci-app-easytier"
+svn_export "main" "lede/luci-app-turboacc" "package/luci-app-turboacc" "https://github.com/mufeng05/turboacc"
 
 rm -rf package/openwrt-passwall-packages/simple-obfs
 rm -rf package/helloworld/mosdns
@@ -128,7 +133,7 @@ mv ./package/openlist/* ./package/ && rm -rf ./package/openlist
 mv ./package/openwrt-qbee/* ./package/ && rm -rf ./package/openwrt-qbee
 
 # turboacc 补丁
-curl -sSL https://raw.githubusercontent.com/mufeng05/turboacc/main/add_turboacc.sh -o add_turboacc.sh && bash add_turboacc.sh
+#curl -sSL https://raw.githubusercontent.com/mufeng05/turboacc/main/add_turboacc.sh -o add_turboacc.sh && bash add_turboacc.sh
 #curl -sSL https://raw.githubusercontent.com/chenmozhijin/turboacc/luci/add_turboacc.sh -o add_turboacc.sh && bash add_turboacc.sh
 
 sed -i "s/192.168.1.1/192.168.2.1/g" package/base-files/files/bin/config_generate

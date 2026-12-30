@@ -42,10 +42,6 @@ svn_export() {
 
 
 # 依赖和冲突
-rm -rf package/network/config/firewall
-rm -rf package/network/config/firewall4
-rm -rf package/network/utils/fullconenat-nft
-rm -rf package/network/utils/fullconenat
 rm -rf feeds/luci/applications/luci-app-cloudflared
 rm -rf feeds/luci/applications/luci-app-dockerman
 rm -rf feeds/luci/applications/luci-app-ddns-go
@@ -107,17 +103,12 @@ svn_export "main" "easytier" "package/easytier" "https://github.com/EasyTier/luc
 svn_export "main" "luci-app-easytier" "package/luci-app-easytier" "https://github.com/EasyTier/luci-app-easytier"
 svn_export "main" "luci-app-ddns-go" "package/luci-app-ddns-go" "https://github.com/OldCoding/luci-app-ddns-go"
 svn_export "main" "ddns-go" "package/ddns-go" "https://github.com/OldCoding/luci-app-ddns-go"
-svn_export "master" "package/network/config/firewall" "package/network/config/firewall" "https://github.com/openwrt/openwrt"
-svn_export "master" "package/network/config/firewall4" "package/network/config/firewall4" "https://github.com/openwrt/openwrt"
+svn_export "main" "lede/luci-app-turboacc" "package/luci-app-turboacc" "https://github.com/mufeng05/turboacc"
 
 rm -rf package/openwrt-passwall-packages/simple-obfs
 rm -rf package/helloworld/mosdns
-rm -rf package/network/utils/fullconenat-nft
-rm -rf package/network/utils/fullconenat
 
 sed -i "s/_HASH:=.*/_HASH:=skip/g" package/helloworld/simple-obfs/Makefile
-sed -i "s/+kmod-nft-fullcone//g" package/network/config/firewall4/Makefile
-sed -i "s/+iptables-mod-fullconenat//g" package/network/config/firewall/Makefile
 
 # aria2补丁
 curl --create-dirs -o feeds/packages/net/aria2/patches/010-increase-max-connections-and-reduce-split-size.patch https://raw.githubusercontent.com/OldCoding/aria2-patch/main/010-increase-max-connections-and-reduce-split-size.patch
@@ -129,7 +120,7 @@ mv ./package/openlist/* ./package/ && rm -rf ./package/openlist
 mv ./package/openwrt-qbee/* ./package/ && rm -rf ./package/openwrt-qbee
 
 # turboacc 补丁
-curl -sSL https://raw.githubusercontent.com/mufeng05/turboacc/main/add_turboacc.sh -o add_turboacc.sh && bash add_turboacc.sh
+#curl -sSL https://raw.githubusercontent.com/mufeng05/turboacc/main/add_turboacc.sh -o add_turboacc.sh && bash add_turboacc.sh
 #curl -sSL https://raw.githubusercontent.com/chenmozhijin/turboacc/luci/add_turboacc.sh -o add_turboacc.sh && bash add_turboacc.sh
 
 sed -i "s/192.168.1.1/192.168.2.1/g" package/base-files/files/bin/config_generate
