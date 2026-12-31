@@ -67,6 +67,7 @@ rm -rf feeds/packages/utils/dockerd
 rm -rf feeds/packages/utils/containerd
 rm -rf feeds/packages/utils/runc
 rm -rf feeds/packages/net/smartdns
+rm -rf feeds/packages/net/nginx
 rm -rf feeds/packages/libs/libtorrent-rasterbar
 rm -rf feeds/packages/net/mosdns
 rm -rf feeds/packages/net/samba4
@@ -121,13 +122,14 @@ git clone --depth 1 https://github.com/gSpotx2f/luci-app-disks-info package/luci
 git clone --depth 1 https://github.com/sbwml/luci-app-mosdns package/openwrt-mosdns
 #git clone --depth 1 https://github.com/Arthur97172/luci-app-turboacc package/luci-app-turboacc
 git clone --depth 1 https://github.com/YunHair/luci-app-wechatpush-pro package/luci-app-wechatpush-pro
+git clone --depth 1 https://github.com/smartdns/luci-app-smartdns package/luci-app-smartdns
+git clone --depth 1 https://github.com/smartdns/openwrt-smartdns package/smartdns
 svn_export "master" "luci-app-tailscale-community" "package/luci-app-tailscale-community" "https://github.com/Tokisaki-Galaxy/luci-app-tailscale-community"
 svn_export "master" "tools/libdeflate" "tools/libdeflate" "https://github.com/immortalwrt/immortalwrt"
 svn_export "master" "libs/libdeflate" "feeds/packages/libs/libdeflate" "https://github.com/immortalwrt/packages"
 svn_export "main" "luci-app-passwall" "package/luci-app-passwall" "https://github.com/Openwrt-Passwall/openwrt-passwall"
 svn_export "main" "luci-app-passwall2" "package/luci-app-passwall2" "https://github.com/Openwrt-Passwall/openwrt-passwall2"
 svn_export "master" "applications/luci-app-diskman" "feeds/luci/applications/luci-app-diskman" "https://github.com/immortalwrt/luci"
-svn_export "master" "applications/luci-app-smartdns" "feeds/luci/applications/luci-app-smartdns" "https://github.com/immortalwrt/luci"
 svn_export "master" "applications/luci-app-aria2" "feeds/luci/applications/luci-app-aria2" "https://github.com/immortalwrt/luci"
 svn_export "master" "applications/luci-app-cloudflared" "feeds/luci/applications/luci-app-cloudflared" "https://github.com/openwrt/luci"
 svn_export "master" "applications/luci-app-zerotier" "feeds/luci/applications/luci-app-zerotier" "https://github.com/immortalwrt/luci"
@@ -137,7 +139,6 @@ svn_export "master" "utils/qt6tools" "feeds/packages/utils/qt6tools" "https://gi
 svn_export "master" "libs/qt6base" "feeds/packages/libs/qt6base" "https://github.com/immortalwrt/packages"
 svn_export "master" "libs/libdouble-conversion" "feeds/packages/libs/libdouble-conversion" "https://github.com/immortalwrt/packages"
 svn_export "master" "libs/libtorrent-rasterbar" "feeds/packages/libs/libtorrent-rasterbar" "https://github.com/immortalwrt/packages"
-svn_export "master" "net/smartdns" "feeds/packages/net/smartdns" "https://github.com/immortalwrt/packages"
 svn_export "master" "net/aria2" "feeds/packages/net/aria2" "https://github.com/immortalwrt/packages"
 svn_export "master" "net/samba4" "feeds/packages/net/samba4" "https://github.com/immortalwrt/packages"
 svn_export "master" "libs/tiff" "feeds/packages/libs/tiff" "https://github.com/immortalwrt/packages"
@@ -150,6 +151,7 @@ svn_export "master" "net/wget" "feeds/packages/net/wget" "https://github.com/imm
 svn_export "master" "net/cloudflared" "feeds/packages/net/cloudflared" "https://github.com/openwrt/packages"
 svn_export "master" "net/tailscale" "feeds/packages/net/tailscale" "https://github.com/immortalwrt/packages"
 svn_export "master" "net/zerotier" "feeds/packages/net/zerotier" "https://github.com/immortalwrt/packages"
+svn_export "master" "net/nginx" "feeds/packages/net/nginx" "https://github.com/immortalwrt/packages"
 svn_export "master" "utils/btrfs-progs" "feeds/packages/utils/btrfs-progs" "https://github.com/immortalwrt/packages"
 svn_export "master" "utils/ttyd" "feeds/packages/utils/ttyd" "https://github.com/immortalwrt/packages"
 svn_export "master" "utils/smartmontools" "feeds/packages/utils/smartmontools" "https://github.com/immortalwrt/packages"
@@ -162,6 +164,7 @@ svn_export "main" "lede/luci-app-turboacc" "package/luci-app-turboacc" "https://
 
 rm -rf package/openwrt-passwall-packages/simple-obfs
 rm -rf package/helloworld/mosdns
+rm -rf package/openwrt-passwall-packages/smartdns
 
 sed -i "s/_HASH:=.*/_HASH:=skip/g" package/helloworld/simple-obfs/Makefile
 

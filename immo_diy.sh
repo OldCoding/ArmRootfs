@@ -50,11 +50,13 @@ rm -rf feeds/luci/applications/luci-app-openclash
 rm -rf feeds/luci/applications/luci-app-nlbwmon
 rm -rf feeds/luci/applications/luci-app-unblockneteasemusic
 rm -rf feeds/luci/applications/luci-app-passwall
+rm -rf feeds/luci/applications/luci-app-smartdns
 rm -rf feeds/packages/net/v2ray-geodata
 rm -rf feeds/packages/net/mosdns
 rm -rf feeds/packages/net/simple-obfs
 rm -rf feeds/packages/net/speedtest-cli
 rm -rf feeds/packages/net/ddns-go
+rm -rf feeds/packages/net/smartdns
 rm -rf feeds/packages/utils/docker
 rm -rf feeds/packages/utils/dockerd
 rm -rf feeds/packages/utils/containerd
@@ -91,6 +93,8 @@ git clone --depth 1 https://github.com/gSpotx2f/luci-app-disks-info package/luci
 git clone --depth 1 https://github.com/sbwml/luci-app-mosdns package/openwrt-mosdns
 #git clone --depth 1 https://github.com/Arthur97172/luci-app-turboacc package/luci-app-turboacc
 git clone --depth 1 https://github.com/YunHair/luci-app-wechatpush-pro package/luci-app-wechatpush-pro
+git clone --depth 1 https://github.com/smartdns/luci-app-smartdns package/luci-app-smartdns
+git clone --depth 1 https://github.com/smartdns/openwrt-smartdns package/smartdns
 svn_export "master" "luci-app-tailscale-community" "package/luci-app-tailscale-community" "https://github.com/Tokisaki-Galaxy/luci-app-tailscale-community"
 svn_export "master" "applications/luci-app-cloudflared" "feeds/luci/applications/luci-app-cloudflared" "https://github.com/openwrt/luci"
 svn_export "main" "luci-app-bandix" "package/luci-app-bandix" "https://github.com/timsaya/luci-app-bandix"
@@ -107,6 +111,7 @@ svn_export "main" "lede/luci-app-turboacc" "package/luci-app-turboacc" "https://
 
 rm -rf package/openwrt-passwall-packages/simple-obfs
 rm -rf package/helloworld/mosdns
+rm -rf package/openwrt-passwall-packages/smartdns
 
 sed -i "s/_HASH:=.*/_HASH:=skip/g" package/helloworld/simple-obfs/Makefile
 
