@@ -112,6 +112,7 @@ svn_export "main" "lede/luci-app-turboacc" "package/luci-app-turboacc" "https://
 rm -rf package/openwrt-passwall-packages/simple-obfs
 rm -rf package/helloworld/mosdns
 rm -rf package/openwrt-passwall-packages/smartdns
+sed -i "s/RUST_ARCH_DEPENDS/RUST_PKG_DEPENDS/g" package/smartdns/Makefile
 
 sed -i "s/_HASH:=.*/_HASH:=skip/g" package/helloworld/simple-obfs/Makefile
 
